@@ -19,7 +19,7 @@ $(eval $(call gb_UnpackedTarball_set_pre_action,coinmp,\
 			-f $(call gb_Helper_cyg_path,$(gb_UnpackedTarget_TARFILE_LOCATION)/$(tarball)) \
 			$(patsubst %.tar.gz,%,$(tarball))/$(firstword $(subst -, ,$(tarball))) && ) \
 	$(if $(filter MSC,$(COM)),\
-		find . -path '*/MSVisualStudio/v17/*' \
+		env -i PATH=/usr/bin /usr/bin/find . -path '*/MSVisualStudio/v17/*' \
 			\( -name '*.sln' -o -name '*.vcxproj' -o -name '*.vcxproj.filters' \) \
 			-exec sed -i -E -f $(call gb_Helper_cyg_path,$(SRCDIR)/external/coinmp/vs-project-paths.sed) {} + &&) \
 	true \
